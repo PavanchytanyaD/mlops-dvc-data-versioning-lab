@@ -6,3 +6,5 @@ __pycache__/
 # service account keys never go into git
 *.json
 !metrics.json
+# html made by dvc plots show
+dvc_plots/
