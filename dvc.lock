@@ -5,8 +5,8 @@ stages:
     deps:
     - path: data/electricity.csv
       hash: md5
-      md5: 1c2e426abc8805e7a03b4d5579058c0a
-      size: 889547
+      md5: 4dbbc80028998c74605ac5e03d1c65fb
+      size: 2242916
     - path: src/prepare.py
       hash: md5
       md5: 703f34d1331a1423968f430551f41ca7
@@ -18,16 +18,16 @@ stages:
     outs:
     - path: data/prepared
       hash: md5
-      md5: 3ca66a61c6ac7eb77f232faa4b384782.dir
-      size: 889618
+      md5: e2f4cdf4a2b002adc308ad83b5c4e26e.dir
+      size: 2242987
       nfiles: 2
   train:
     cmd: python src/train.py
     deps:
     - path: data/prepared/train.csv
       hash: md5
-      md5: 2e9acdaeed444afe57bebf2a34747732
-      size: 443017
+      md5: 6fb489adfbcccf3f3d093c778c472854
+      size: 1798709
     - path: src/train.py
       hash: md5
       md5: 774e4ae27ff6b041c7fc1ccc70a6f73d
@@ -42,19 +42,19 @@ stages:
     outs:
     - path: model/model.joblib
       hash: md5
-      md5: 6b75ae828afdf758bcedf9ca2ce6aedc
-      size: 1092696
+      md5: 3982129cfd1a866a52e5611066cc3dbe
+      size: 1094568
   evaluate:
     cmd: python src/evaluate.py
     deps:
     - path: data/prepared/test.csv
       hash: md5
-      md5: 7c9e5123bc33d885e699dfe27c742e15
-      size: 446601
+      md5: 206e36849c0a6e49e8607ca9fbe6db46
+      size: 444278
     - path: model/model.joblib
       hash: md5
-      md5: 6b75ae828afdf758bcedf9ca2ce6aedc
-      size: 1092696
+      md5: 3982129cfd1a866a52e5611066cc3dbe
+      size: 1094568
     - path: src/evaluate.py
       hash: md5
       md5: bd454b366997c4c6da967093328ba4a9
@@ -62,13 +62,13 @@ stages:
     outs:
     - path: metrics.json
       hash: md5
-      md5: b9b44c036e55a957e93240b05cdb228e
+      md5: f7049cfb181fd887c50bd97994fcc3f3
       size: 108
     - path: plots/predictions.csv
       hash: md5
-      md5: 276d2da8df24f39c6e8fed4b61b77aa7
+      md5: b53bb1aebbb7cdff1c6ea3a0f636ace9
       size: 23057
     - path: plots/roc.csv
       hash: md5
-      md5: 7e5c25203302be35b89ed91416f19811
-      size: 32341
+      md5: 7a2828910aa1afb45fa433c0b86c2188
+      size: 28827
