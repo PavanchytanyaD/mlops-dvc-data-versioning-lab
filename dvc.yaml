@@ -1,0 +1,42 @@
+stages:
+  prepare:
+    cmd: python src/prepare.py
+    deps:
+      - src/prepare.py
+      - data/electricity.csv
+    params:
+      - prepare
+    outs:
+      - data/prepared
+
+  train:
+    cmd: python src/train.py
+    deps:
+      - src/train.py
+      - data/prepared/train.csv
+    params:
+      - train
+    outs:
+      - model/model.joblib
+
+  evaluate:
+    cmd: python src/evaluate.py
+    deps:
+      - src/evaluate.py
+      - model/model.joblib
+      - data/prepared/test.csv
+    metrics:
+      - metrics.json:
+          cache: false
+    plots:
+      - plots/roc.csv:
+          cache: false
+          x: fpr
+          y: tpr
+          title: ROC curve
+      - plots/predictions.csv:
+          cache: false
+          template: confusion
+          x: actual
+          y: predicted
+          title: Confusion matrix
