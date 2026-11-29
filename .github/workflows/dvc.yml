@@ -1,0 +1,59 @@
+name: DVC Pipeline
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  pipeline:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0          # all commits and tags, for the data version checks
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+          cache: pip
+
+      - name: Install dependencies
+        run: pip install -r requirements-dev.txt
+
+      - name: Unit tests and data version checks
+        run: pytest -v
+
+      - name: Connect DVC to Google Cloud Storage
+        env:
+          GCP_SA_KEY: ${{ secrets.GCP_SA_KEY }}
+        run: |
+          echo "$GCP_SA_KEY" > "$RUNNER_TEMP/gcp-key.json"
+          dvc remote modify --local gcs credentialpath "$RUNNER_TEMP/gcp-key.json"
+
+      - name: Pull data, model and outputs from the bucket
+        run: dvc pull
+
+      - name: Check that the pipeline is reproducible
+        run: |
+          dvc status
+          dvc repro
+          git diff --exit-code dvc.lock metrics.json
+
+      - name: Show metrics and compare data versions
+        run: |
+          dvc metrics show
+          dvc metrics diff data-v1 data-v4
+          dvc metrics diff data-v3 data-v4
+
+      - name: Quality gate
+        run: python src/check_metrics.py
+
+      - name: Go back to data v1 and forward again
+        run: |
+          git checkout data-v1 -- data/electricity.csv.dvc
+          dvc pull data/electricity.csv.dvc
+          python -c "import pandas as pd; n = len(pd.read_csv('data/electricity.csv')); print(n, 'rows'); assert n == 11472"
+          git checkout HEAD -- data/electricity.csv.dvc
+          dvc checkout data/electricity.csv.dvc
+          python -c "import pandas as pd; n = len(pd.read_csv('data/electricity.csv')); print(n, 'rows'); assert n == 27888"
