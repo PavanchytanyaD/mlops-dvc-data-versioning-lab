@@ -1,0 +1,74 @@
+schema: '2.0'
+stages:
+  prepare:
+    cmd: python src/prepare.py
+    deps:
+    - path: data/electricity.csv
+      hash: md5
+      md5: 1c2e426abc8805e7a03b4d5579058c0a
+      size: 889547
+    - path: src/prepare.py
+      hash: md5
+      md5: 703f34d1331a1423968f430551f41ca7
+      size: 1199
+    params:
+      params.yaml:
+        prepare:
+          test_days: 120
+    outs:
+    - path: data/prepared
+      hash: md5
+      md5: 3ca66a61c6ac7eb77f232faa4b384782.dir
+      size: 889618
+      nfiles: 2
+  train:
+    cmd: python src/train.py
+    deps:
+    - path: data/prepared/train.csv
+      hash: md5
+      md5: 2e9acdaeed444afe57bebf2a34747732
+      size: 443017
+    - path: src/train.py
+      hash: md5
+      md5: 774e4ae27ff6b041c7fc1ccc70a6f73d
+      size: 887
+    params:
+      params.yaml:
+        train:
+          max_iter: 300
+          learning_rate: 0.05
+          max_leaf_nodes: 31
+          random_state: 42
+    outs:
+    - path: model/model.joblib
+      hash: md5
+      md5: 6b75ae828afdf758bcedf9ca2ce6aedc
+      size: 1092696
+  evaluate:
+    cmd: python src/evaluate.py
+    deps:
+    - path: data/prepared/test.csv
+      hash: md5
+      md5: 7c9e5123bc33d885e699dfe27c742e15
+      size: 446601
+    - path: model/model.joblib
+      hash: md5
+      md5: 6b75ae828afdf758bcedf9ca2ce6aedc
+      size: 1092696
+    - path: src/evaluate.py
+      hash: md5
+      md5: bd454b366997c4c6da967093328ba4a9
+      size: 1562
+    outs:
+    - path: metrics.json
+      hash: md5
+      md5: b9b44c036e55a957e93240b05cdb228e
+      size: 108
+    - path: plots/predictions.csv
+      hash: md5
+      md5: 276d2da8df24f39c6e8fed4b61b77aa7
+      size: 23057
+    - path: plots/roc.csv
+      hash: md5
+      md5: 7e5c25203302be35b89ed91416f19811
+      size: 32341
