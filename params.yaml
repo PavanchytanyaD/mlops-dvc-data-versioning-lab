@@ -1,0 +1,11 @@
+prepare:
+  test_days: 120        # the last 120 days of the data are the test set
+
+train:
+  max_iter: 300
+  learning_rate: 0.05
+  max_leaf_nodes: 31
+  random_state: 42
+
+evaluate:
+  min_roc_auc: 0.75     # checked in CI by src/check_metrics.py
