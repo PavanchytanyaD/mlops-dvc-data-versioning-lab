@@ -1,5 +1,5 @@
 outs:
-- md5: 19511fb66a7b3df77e8b546b8ca6c3e9
-  size: 3502145
+- md5: 80a8eede29e0dcee9a675d2b114106e2
+  size: 2151244
   hash: md5
   path: electricity.csv
