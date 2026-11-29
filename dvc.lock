@@ -5,8 +5,8 @@ stages:
     deps:
     - path: data/electricity.csv
       hash: md5
-      md5: 4dbbc80028998c74605ac5e03d1c65fb
-      size: 2242916
+      md5: 19511fb66a7b3df77e8b546b8ca6c3e9
+      size: 3502145
     - path: src/prepare.py
       hash: md5
       md5: 703f34d1331a1423968f430551f41ca7
@@ -18,16 +18,16 @@ stages:
     outs:
     - path: data/prepared
       hash: md5
-      md5: e2f4cdf4a2b002adc308ad83b5c4e26e.dir
-      size: 2242987
+      md5: c7d2e4ca970be0d42e13d2bf5635c464.dir
+      size: 3502216
       nfiles: 2
   train:
     cmd: python src/train.py
     deps:
     - path: data/prepared/train.csv
       hash: md5
-      md5: 6fb489adfbcccf3f3d093c778c472854
-      size: 1798709
+      md5: 954c2e98151665c6c1f8cb65639db0f1
+      size: 3057793
     - path: src/train.py
       hash: md5
       md5: 774e4ae27ff6b041c7fc1ccc70a6f73d
@@ -42,19 +42,19 @@ stages:
     outs:
     - path: model/model.joblib
       hash: md5
-      md5: 3982129cfd1a866a52e5611066cc3dbe
-      size: 1094568
+      md5: 355c69d5ad91b367f5e5b8e229f1bedd
+      size: 1096552
   evaluate:
     cmd: python src/evaluate.py
     deps:
     - path: data/prepared/test.csv
       hash: md5
-      md5: 206e36849c0a6e49e8607ca9fbe6db46
-      size: 444278
+      md5: fafc43cc885e8def4c8728a2838b5e4a
+      size: 444423
     - path: model/model.joblib
       hash: md5
-      md5: 3982129cfd1a866a52e5611066cc3dbe
-      size: 1094568
+      md5: 355c69d5ad91b367f5e5b8e229f1bedd
+      size: 1096552
     - path: src/evaluate.py
       hash: md5
       md5: bd454b366997c4c6da967093328ba4a9
@@ -62,13 +62,13 @@ stages:
     outs:
     - path: metrics.json
       hash: md5
-      md5: f7049cfb181fd887c50bd97994fcc3f3
-      size: 108
+      md5: 5493cbb5133e3609610f33fcb4672b70
+      size: 109
     - path: plots/predictions.csv
       hash: md5
-      md5: b53bb1aebbb7cdff1c6ea3a0f636ace9
+      md5: 179cd6901565505bfb014ac3c3e08c08
       size: 23057
     - path: plots/roc.csv
       hash: md5
-      md5: 7a2828910aa1afb45fa433c0b86c2188
-      size: 28827
+      md5: e59cc3d79b0c08d7ea6c964df137c5e2
+      size: 19574
