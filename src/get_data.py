@@ -8,6 +8,7 @@ Each data version in this repo was made with this script:
 """
 import argparse
 import io
+import time
 import urllib.request
 from pathlib import Path
 
@@ -41,14 +42,29 @@ def build(raw, until=None, drop_victoria_filler=False):
     return df.reset_index(drop=True)
 
 
+def download(source):
+    """Reads the ARFF file from OpenML, or from a local copy if source is a file path.
+    OpenML sometimes answers 503 for a while, so the download is retried."""
+    if Path(source).exists():
+        return Path(source).read_text()
+    for attempt in range(5):
+        try:
+            return urllib.request.urlopen(source).read().decode()
+        except OSError:
+            if attempt == 4:
+                raise
+            time.sleep(10)
+
+
 if __name__ == "__main__":
     parser = argparse.ArgumentParser()
     parser.add_argument("--until", help="last day to keep, YYYY-MM-DD")
     parser.add_argument("--drop-victoria-filler", action="store_true",
                         help="drop the rows before 5 May 1997, where Victoria's columns are a constant")
+    parser.add_argument("--source", default=URL, help="OpenML URL (default) or a local copy of the ARFF file")
     args = parser.parse_args()
 
-    raw = read_arff(urllib.request.urlopen(URL).read().decode())
+    raw = read_arff(download(args.source))
     df = build(raw, args.until, args.drop_victoria_filler)
     OUT.parent.mkdir(exist_ok=True)
     df.to_csv(OUT, index=False)
